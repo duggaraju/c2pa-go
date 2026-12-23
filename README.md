@@ -318,7 +318,9 @@ go generate ./c2pa/schema/...
 
 This runs `cargo run` for `c2pa-rs/export_schema`, rewrites the top-level
 schema titles to `ManifestDefinition` and `ManifestStore`, and runs
-`quicktype` (via `npx`) to emit [c2pa/schema/schema.go](c2pa/schema/schema.go).
+`quicktype` (via `npx`, pinned to the version in
+[generate_unix.go](c2pa/schema/generate_unix.go) so the output is reproducible)
+to emit [c2pa/schema/schema.go](c2pa/schema/schema.go).
 
 In your own Go module, add the package as a dependency:
 
