@@ -66,7 +66,7 @@ jobs:
         if: matrix.os == 'linux' && matrix.goarch == 'amd64'
         uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Build native library (release)
         if: matrix.os != 'windows' || matrix.goarch != 'arm64'
