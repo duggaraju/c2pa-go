@@ -277,6 +277,9 @@ contains the static archive plus the platform's shared library/import library
 when available. The Linux bundles are built against **glibc**; on musl (e.g.
 Alpine) build from source instead, see
 [Building for musl and other C libraries](#building-for-musl-and-other-c-libraries).
+The macOS arm64 bundle is attached by a separate CI job once the release
+exists, so it can show up later than the Linux and Windows bundles when GitHub's
+macOS runners are busy.
 To consume the bindings without a Rust toolchain, use the
 `fetchlib` helper to download and extract the bundle for your host:
 
