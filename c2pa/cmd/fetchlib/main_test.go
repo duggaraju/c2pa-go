@@ -76,6 +76,49 @@ func TestEnvLinesLinux(t *testing.T) {
 	}
 }
 
+func TestReleaseAssetName(t *testing.T) {
+	// Release assets are named after the CI matrix, which spells Go's "darwin"
+	// as "macos".
+	tests := []struct {
+		os, arch, want string
+	}{
+		{"linux", "amd64", "c2pa-c-libs-release-linux-amd64.tar.gz"},
+		{"linux", "arm64", "c2pa-c-libs-release-linux-arm64.tar.gz"},
+		{"darwin", "arm64", "c2pa-c-libs-release-macos-arm64.tar.gz"},
+		{"darwin", "amd64", "c2pa-c-libs-release-macos-amd64.tar.gz"},
+		{"windows", "amd64", "c2pa-c-libs-release-windows-amd64.tar.gz"},
+		{"windows", "arm64", "c2pa-c-libs-release-windows-arm64.tar.gz"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.os+"-"+test.arch, func(t *testing.T) {
+			if got := releaseAssetName(test.os, test.arch); got != test.want {
+				t.Fatalf("releaseAssetName(%q, %q) = %q, want %q", test.os, test.arch, got, test.want)
+			}
+		})
+	}
+}
+
+func TestCanonicalOS(t *testing.T) {
+	tests := []struct {
+		input, want string
+	}{
+		{"darwin", "darwin"},
+		{"macos", "darwin"},
+		{" macOS ", "darwin"},
+		{"linux", "linux"},
+		{"Windows", "windows"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.input, func(t *testing.T) {
+			if got := canonicalOS(test.input); got != test.want {
+				t.Fatalf("canonicalOS(%q) = %q, want %q", test.input, got, test.want)
+			}
+		})
+	}
+}
+
 func TestReleaseDownloadURL(t *testing.T) {
 	tests := []struct {
 		name string
