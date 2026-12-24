@@ -21,7 +21,6 @@ jobs:
         include:
           - { os: linux,   goarch: amd64, runner: ubuntu-26.04,      rust_toolchain: stable }
           - { os: linux,   goarch: arm64, runner: ubuntu-26.04-arm,  rust_toolchain: stable }
-          - { os: macos,   goarch: amd64, runner: macos-26-intel,    rust_toolchain: stable }
           - { os: macos,   goarch: arm64, runner: macos-latest,      rust_toolchain: stable }
           - { os: windows, goarch: amd64, runner: windows-latest,    rust_toolchain: stable-x86_64-pc-windows-gnu }
           - { os: windows, goarch: arm64, runner: windows-11-vs2026-arm, rust_toolchain: stable-aarch64-pc-windows-gnullvm }
