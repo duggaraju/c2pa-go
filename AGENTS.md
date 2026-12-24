@@ -78,6 +78,13 @@ The CI workflow only attaches prebuilt `libc2pa_c` archives to the GitHub
 Release produced by `c2pa/vX.Y.Z`; the `c2pa-cli/vX.Y.Z` tag only primes the
 Go module proxy.
 
+The Linux and Windows bundles are published by the `release` job, which waits
+only for those builds. The macOS arm64 bundle is added afterwards by the
+`attach-macos` job, because GitHub's macOS arm64 runners are often unavailable.
+If the macOS job was cancelled for lack of a runner, use "Re-run failed jobs"
+on the tag run: it builds macOS and attaches the bundle without rebuilding the
+other platforms.
+
 ## Working Norms
 
 - Prefer changing Go wrapper code in `c2pa/` over editing upstream Rust internals.
