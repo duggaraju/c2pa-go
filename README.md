@@ -23,7 +23,9 @@ produced by the `c2pa_c_ffi` crate.
   `Ed25519`.
 - Supported platforms (CI-built):
   - Linux amd64, Linux arm64 (glibc)
-  - macOS amd64 (Intel), macOS arm64 (Apple Silicon)
+  - macOS arm64 (Apple Silicon). Intel (amd64) Macs are not built or tested in
+    CI and new releases ship no macOS amd64 bundle (older releases keep theirs).
+    Building from source on Intel may still work but is unsupported.
   - Windows amd64 (MinGW-w64 / GCC toolchain via cgo)
   - Windows arm64 (LLVM / MinGW-w64 toolchain via cgo)
 - Linux with musl libc is supported by building the native library locally (the
