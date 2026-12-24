@@ -299,6 +299,11 @@ cgo flags in this repo. After running it, `go build -tags=release ./c2pa`
 will link against the prebuilt library and you no longer need `cargo` or
 `rustup` installed.
 
+`fetchlib` downloads the bundle for the host `GOOS`/`GOARCH`; pass `-os` and
+`-arch` to target another platform. In asset names `<os>` is `linux`, `macos`
+or `windows`: the helper maps Go's `darwin` to `macos` for you, and `-os macos`
+is accepted as well.
+
 If you ship the library to a non-default location, pass `-dest` and either
 update the cgo flag files in [c2pa](c2pa) or override `CGO_CFLAGS`/`CGO_LDFLAGS`
 at build time (the helper prints a starter set with `-env`).

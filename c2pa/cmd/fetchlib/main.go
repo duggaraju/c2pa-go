@@ -50,12 +50,13 @@ const (
 func main() {
 	tag := flag.String("version", LatestTag, "release tag to fetch (e.g. c2pa/vX.Y.Z)")
 	dest := flag.String("dest", "c2pa-rs/target/release", "destination directory (created if missing)")
-	osName := flag.String("os", runtime.GOOS, "target operating system")
+	osName := flag.String("os", runtime.GOOS, "target operating system (darwin and macos are equivalent)")
 	arch := flag.String("arch", runtime.GOARCH, "target architecture")
 	link := flag.String("link", string(linkModeStatic), "link mode for suggested CGO env vars: static or dynamic")
 	libc := flag.String("libc", libcAuto, "C library the bundle will be linked against: auto, glibc or musl (only glibc bundles are published)")
 	envOnly := flag.Bool("env", false, "do not download; print suggested CGO env vars for an existing -dest and exit")
 	flag.Parse()
+	*osName = canonicalOS(*osName)
 
 	mode, err := parseLinkMode(*link)
 	if err != nil {
@@ -151,8 +152,23 @@ func lddOutputIsMusl(output string) bool {
 	return strings.Contains(strings.ToLower(output), "musl")
 }
 
+// releaseAssetName returns the release asset for a GOOS/GOARCH pair. Assets are
+// named after the CI matrix, which spells Go's "darwin" as "macos".
 func releaseAssetName(osName, arch string) string {
+	if osName == "darwin" {
+		osName = "macos"
+	}
 	return fmt.Sprintf("c2pa-c-libs-release-%s-%s.tar.gz", osName, arch)
+}
+
+// canonicalOS normalizes the -os value to a GOOS name, additionally accepting
+// the "macos" spelling used by the release assets.
+func canonicalOS(name string) string {
+	name = strings.ToLower(strings.TrimSpace(name))
+	if name == "macos" {
+		return "darwin"
+	}
+	return name
 }
 
 func releaseDownloadURL(repoSlug, tag, asset string) string {
